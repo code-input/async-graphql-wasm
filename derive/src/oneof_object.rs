@@ -4,9 +4,11 @@ use quote::quote;
 use syn::{Error, Type};
 
 use crate::{
-    args,
-    args::{RenameRuleExt, RenameTarget, TypeDirectiveLocation},
-    utils::{gen_directive_calls, get_crate_name, get_rustdoc, visible_fn, GeneratorResult},
+    args::{self, RenameRuleExt, RenameTarget, TypeDirectiveLocation},
+    utils::{
+        GeneratorResult, gen_deprecation, gen_directive_calls, get_crate_name, get_rustdoc,
+        visible_fn,
+    },
 };
 
 pub fn generate(object_args: &args::OneofObject) -> GeneratorResult<TokenStream> {
@@ -39,7 +41,7 @@ pub fn generate(object_args: &args::OneofObject) -> GeneratorResult<TokenStream>
         _ => {
             return Err(
                 Error::new_spanned(ident, "InputObject can only be applied to an enum.").into(),
-            )
+            );
         }
     };
 
@@ -71,19 +73,19 @@ pub fn generate(object_args: &args::OneofObject) -> GeneratorResult<TokenStream>
                     enum_name,
                     "Only single value variants are supported",
                 )
-                .into())
+                .into());
             }
             Style::Unit => {
                 return Err(
                     Error::new_spanned(enum_name, "Empty variants are not supported").into(),
-                )
+                );
             }
             Style::Struct => {
                 return Err(Error::new_spanned(
                     enum_name,
                     "Variants with named fields are not supported",
                 )
-                .into())
+                .into());
             }
         };
 
@@ -104,12 +106,14 @@ pub fn generate(object_args: &args::OneofObject) -> GeneratorResult<TokenStream>
 
             let secret = variant.secret;
             let visible = visible_fn(&variant.visible);
+            let deprecation = gen_deprecation(&variant.deprecation, &crate_name);
 
             schema_fields.push(quote! {
                 fields.insert(::std::borrow::ToOwned::to_owned(#field_name), #crate_name::registry::MetaInputValue {
                     name: ::std::string::ToString::to_string(#field_name),
                     description: #desc,
                     ty: <::std::option::Option<#ty> as #crate_name::InputType>::create_type_info(registry),
+                    deprecation: #deprecation,
                     default_value: ::std::option::Option::None,
                     visible: #visible,
                     inaccessible: #inaccessible,

@@ -2,13 +2,13 @@ use async_graphql_value::Value;
 use indexmap::map::IndexMap;
 
 use crate::{
+    Name, Positioned,
     parser::types::{Directive, Field},
     registry::MetaInputValue,
     validation::{
         suggestion::make_suggestion,
         visitor::{Visitor, VisitorContext},
     },
-    Name, Positioned,
 };
 
 enum ArgsType<'a> {
@@ -24,7 +24,7 @@ pub struct KnownArgumentNames<'a> {
     current_args: Option<(&'a IndexMap<String, MetaInputValue>, ArgsType<'a>)>,
 }
 
-impl<'a> KnownArgumentNames<'a> {
+impl KnownArgumentNames<'_> {
     fn get_suggestion(&self, name: &str) -> String {
         make_suggestion(
             " Did you mean",
