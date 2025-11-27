@@ -16,7 +16,7 @@
 use core::any::Any;
 use std::io::Cursor;
 
-use async_graphql::{Executor, ParseRequestError, http::MultipartOptions};
+use async_graphql_wasm::{Executor, ParseRequestError, http::MultipartOptions};
 use rocket::{
     data::{self, Data, FromData, ToByteUnit},
     form::FromForm,
@@ -36,7 +36,7 @@ use tokio_util::compat::TokioAsyncReadCompatExt;
 /// }
 /// ```
 #[derive(Debug)]
-pub struct GraphQLBatchRequest(pub async_graphql::BatchRequest);
+pub struct GraphQLBatchRequest(pub async_graphql_wasm::BatchRequest);
 
 impl GraphQLBatchRequest {
     /// Shortcut method to execute the request on the executor.
@@ -55,7 +55,7 @@ impl<'r> FromData<'r> for GraphQLBatchRequest {
     async fn from_data(req: &'r rocket::Request<'_>, data: Data<'r>) -> data::Outcome<'r, Self> {
         let opts: MultipartOptions = req.rocket().state().copied().unwrap_or_default();
 
-        let request = async_graphql::http::receive_batch_body(
+        let request = async_graphql_wasm::http::receive_batch_body(
             req.headers().get_one("Content-Type"),
             data.open(
                 req.limits()
@@ -91,7 +91,7 @@ impl<'r> FromData<'r> for GraphQLBatchRequest {
 /// }
 /// ```
 #[derive(Debug)]
-pub struct GraphQLRequest(pub async_graphql::Request);
+pub struct GraphQLRequest(pub async_graphql_wasm::Request);
 
 impl GraphQLRequest {
     /// Shortcut method to execute the request on the schema.
@@ -112,7 +112,7 @@ impl GraphQLRequest {
 
 impl From<GraphQLQuery> for GraphQLRequest {
     fn from(query: GraphQLQuery) -> Self {
-        let mut request = async_graphql::Request::new(query.query);
+        let mut request = async_graphql_wasm::Request::new(query.query);
 
         if let Some(operation_name) = query.operation_name {
             request = request.operation_name(operation_name);
@@ -120,7 +120,7 @@ impl From<GraphQLQuery> for GraphQLRequest {
 
         if let Some(variables) = query.variables {
             let value = serde_json::from_str(&variables).unwrap_or_default();
-            let variables = async_graphql::Variables::from_json(value);
+            let variables = async_graphql_wasm::Variables::from_json(value);
             request = request.variables(variables);
         }
 
@@ -177,15 +177,15 @@ impl<'r> FromData<'r> for GraphQLRequest {
 /// It contains a `BatchResponse` but since a response is a type of batch
 /// response it works for both.
 #[derive(Debug)]
-pub struct GraphQLResponse(pub async_graphql::BatchResponse);
+pub struct GraphQLResponse(pub async_graphql_wasm::BatchResponse);
 
-impl From<async_graphql::BatchResponse> for GraphQLResponse {
-    fn from(batch: async_graphql::BatchResponse) -> Self {
+impl From<async_graphql_wasm::BatchResponse> for GraphQLResponse {
+    fn from(batch: async_graphql_wasm::BatchResponse) -> Self {
         Self(batch)
     }
 }
-impl From<async_graphql::Response> for GraphQLResponse {
-    fn from(res: async_graphql::Response) -> Self {
+impl From<async_graphql_wasm::Response> for GraphQLResponse {
+    fn from(res: async_graphql_wasm::Response) -> Self {
         Self(res.into())
     }
 }

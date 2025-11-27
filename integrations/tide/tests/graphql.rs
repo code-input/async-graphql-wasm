@@ -4,7 +4,7 @@ mod test_utils;
 
 use std::io::Read;
 
-use async_graphql::*;
+use async_graphql_wasm::*;
 use reqwest::{StatusCode, header};
 use serde_json::json;
 

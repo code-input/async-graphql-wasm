@@ -4,15 +4,15 @@ categories = ["network-programming", "asynchronous"]
 description = "async-graphql for poem"
 documentation = "https://docs.rs/async-graphql-poem/"
 edition = "2024"
-homepage = "https://github.com/async-graphql/async-graphql"
+homepage = "https://github.com/code-input/async-graphql-wasm"
 keywords = ["futures", "async", "graphql", "poem"]
 license = "MIT OR Apache-2.0"
 name = "async-graphql-poem"
-repository = "https://github.com/async-graphql/async-graphql"
+repository = "https://github.com/code-input/async-graphql-wasm"
 version = "7.0.17"
 
 [dependencies]
-async-graphql.workspace = true
+async-graphql-wasm.workspace = true
 
 futures-util = { workspace = true, default-features = false }
 poem = { version = "3.1.10", features = ["websocket"] }

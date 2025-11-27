@@ -3,7 +3,7 @@ use std::{
     fmt::{self, Display, Formatter},
 };
 
-use async_graphql::ParseRequestError;
+use async_graphql_wasm::ParseRequestError;
 use warp::{
     Reply,
     http::{Response, StatusCode},
@@ -13,7 +13,7 @@ use warp::{
 
 /// Bad request error.
 ///
-/// It's a wrapper of `async_graphql::ParseRequestError`. It is also a `Reply` -
+/// It's a wrapper of `async_graphql_wasm::ParseRequestError`. It is also a `Reply` -
 /// by default it just returns a response containing the error message in plain
 /// text.
 #[derive(Debug)]

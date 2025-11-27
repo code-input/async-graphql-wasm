@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use async_graphql::{
+use async_graphql_wasm::{
     Executor,
     http::{create_multipart_mixed_stream, is_accept_multipart_mixed},
 };
@@ -14,7 +14,7 @@ use crate::{GraphQLBatchRequest, GraphQLBatchResponse, GraphQLRequest};
 /// # Example
 ///
 /// ```
-/// use async_graphql::{EmptyMutation, EmptySubscription, Object, Schema};
+/// use async_graphql_wasm::{EmptyMutation, EmptySubscription, Object, Schema};
 /// use async_graphql_poem::GraphQL;
 /// use poem::{Route, post};
 ///

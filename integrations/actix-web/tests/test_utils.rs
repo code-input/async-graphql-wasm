@@ -1,5 +1,5 @@
 use actix_web::{HttpRequest, HttpResponse, web};
-use async_graphql::{
+use async_graphql_wasm::{
     Context, EmptyMutation, EmptySubscription, Object, ObjectType, Schema, SubscriptionType,
     http::{GraphQLPlaygroundConfig, playground_source},
 };

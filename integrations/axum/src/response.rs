@@ -9,16 +9,16 @@ use axum::{
 ///
 /// This contains a batch response, but since regular responses are a type of
 /// batch response it works for both.
-pub struct GraphQLResponse(pub async_graphql::BatchResponse);
+pub struct GraphQLResponse(pub async_graphql_wasm::BatchResponse);
 
-impl From<async_graphql::Response> for GraphQLResponse {
-    fn from(resp: async_graphql::Response) -> Self {
+impl From<async_graphql_wasm::Response> for GraphQLResponse {
+    fn from(resp: async_graphql_wasm::Response) -> Self {
         Self(resp.into())
     }
 }
 
-impl From<async_graphql::BatchResponse> for GraphQLResponse {
-    fn from(resp: async_graphql::BatchResponse) -> Self {
+impl From<async_graphql_wasm::BatchResponse> for GraphQLResponse {
+    fn from(resp: async_graphql_wasm::BatchResponse) -> Self {
         Self(resp)
     }
 }

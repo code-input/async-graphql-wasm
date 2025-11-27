@@ -1,6 +1,6 @@
 use std::{future::Future, str::FromStr, time::Duration};
 
-use async_graphql::{
+use async_graphql_wasm::{
     Data, Executor, Result,
     http::{
         DefaultOnConnInitType, DefaultOnPingType, WebSocketProtocols, WsMessage,
@@ -20,7 +20,7 @@ use warp::{Error, Filter, Rejection, Reply, filters::ws, ws::Message};
 /// ```no_run
 /// use std::time::Duration;
 ///
-/// use async_graphql::*;
+/// use async_graphql_wasm::*;
 /// use async_graphql_warp::*;
 /// use futures_util::stream::{Stream, StreamExt};
 /// use warp::Filter;
@@ -102,7 +102,7 @@ pub fn graphql_protocol() -> impl Filter<Extract = (WebSocketProtocols,), Error 
 /// ```no_run
 /// use std::time::Duration;
 ///
-/// use async_graphql::*;
+/// use async_graphql_wasm::*;
 /// use async_graphql_warp::*;
 /// use futures_util::stream::{Stream, StreamExt};
 /// use warp::{Filter, ws};
@@ -216,9 +216,9 @@ where
     Stream: futures_util::stream::Stream<Item = Result<Message, Error>>,
     E: Executor,
     OnConnInit: FnOnce(serde_json::Value) -> OnConnInitFut + Send + 'static,
-    OnConnInitFut: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+    OnConnInitFut: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     OnPing: FnOnce(Option<&Data>, Option<serde_json::Value>) -> OnPingFut + Clone + Send + 'static,
-    OnPingFut: Future<Output = async_graphql::Result<Option<serde_json::Value>>> + Send + 'static,
+    OnPingFut: Future<Output = async_graphql_wasm::Result<Option<serde_json::Value>>> + Send + 'static,
 {
     /// Specify the initial subscription context data, usually you can get
     /// something from the incoming request to create it.
@@ -240,7 +240,7 @@ where
     ) -> GraphQLWebSocket<Sink, Stream, E, F, OnPing>
     where
         F: FnOnce(serde_json::Value) -> R + Send + 'static,
-        R: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+        R: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     {
         GraphQLWebSocket {
             sink: self.sink,
@@ -303,7 +303,7 @@ where
             .filter(|msg| future::ready(msg.is_text() || msg.is_binary()))
             .map(ws::Message::into_bytes);
 
-        let _ = async_graphql::http::WebSocket::new(self.executor.clone(), stream, self.protocol)
+        let _ = async_graphql_wasm::http::WebSocket::new(self.executor.clone(), stream, self.protocol)
             .connection_data(self.data)
             .on_connection_init(self.on_init)
             .on_ping(self.on_ping)

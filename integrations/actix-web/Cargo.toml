@@ -4,15 +4,15 @@ categories = ["network-programming", "asynchronous"]
 description = "async-graphql for actix-web"
 documentation = "https://docs.rs/async-graphql-actix-web/"
 edition = "2024"
-homepage = "https://github.com/async-graphql/async-graphql"
+homepage = "https://github.com/code-input/async-graphql-wasm"
 keywords = ["futures", "async", "graphql"]
 license = "MIT OR Apache-2.0"
 name = "async-graphql-actix-web"
-repository = "https://github.com/async-graphql/async-graphql"
+repository = "https://github.com/code-input/async-graphql-wasm"
 version = "7.0.17"
 
 [dependencies]
-async-graphql.workspace = true
+async-graphql-wasm.workspace = true
 
 actix = "0.13.3"
 actix-http = "3.6.0"
@@ -32,7 +32,7 @@ http2 = ["actix-web/http2"]
 default = ["http2"]
 
 [dev-dependencies]
-async-graphql = { workspace = true, features = ["playground"] }
+async-graphql-wasm = { workspace = true, features = ["playground"] }
 actix-rt = "2.9.0"
 async-lock = "3.4.0"
 serde = { version = "1", features = ["derive"] }

@@ -11,7 +11,7 @@ use actix::{
 use actix_http::{error::PayloadError, ws};
 use actix_web::{Error, HttpRequest, HttpResponse, web::Bytes};
 use actix_web_actors::ws::{CloseReason, Message, ProtocolError, WebsocketContext};
-use async_graphql::{
+use async_graphql_wasm::{
     Data, Executor, Result,
     http::{
         ALL_WEBSOCKET_PROTOCOLS, DefaultOnConnInitType, DefaultOnPingType, WebSocket,
@@ -53,13 +53,13 @@ impl<E, OnInit, OnInitFut, OnPing, OnPingFut> GraphQLSubscription<E, OnInit, OnP
 where
     E: Executor,
     OnInit: FnOnce(serde_json::Value) -> OnInitFut + Unpin + Send + 'static,
-    OnInitFut: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+    OnInitFut: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     OnPing: FnOnce(Option<&Data>, Option<serde_json::Value>) -> OnPingFut
         + Clone
         + Unpin
         + Send
         + 'static,
-    OnPingFut: Future<Output = async_graphql::Result<Option<serde_json::Value>>> + Send + 'static,
+    OnPingFut: Future<Output = async_graphql_wasm::Result<Option<serde_json::Value>>> + Send + 'static,
 {
     /// Specify the initial subscription context data, usually you can get
     /// something from the incoming request to create it.
@@ -78,7 +78,7 @@ where
     pub fn on_connection_init<F, R>(self, callback: F) -> GraphQLSubscription<E, F, OnPing>
     where
         F: FnOnce(serde_json::Value) -> R + Unpin + Send + 'static,
-        R: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+        R: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     {
         GraphQLSubscription {
             executor: self.executor,
@@ -244,7 +244,7 @@ where
         + Unpin
         + Send
         + 'static,
-    OnPingFut: Future<Output = async_graphql::Result<Option<serde_json::Value>>> + Send + 'static,
+    OnPingFut: Future<Output = async_graphql_wasm::Result<Option<serde_json::Value>>> + Send + 'static,
 {
     fn handle(&mut self, msg: Result<Message, ProtocolError>, ctx: &mut Self::Context) {
         let msg = match msg {

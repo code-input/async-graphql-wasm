@@ -1,6 +1,6 @@
 use std::{future::Future, str::FromStr, time::Duration};
 
-use async_graphql::{
+use async_graphql_wasm::{
     Data, Executor, Result,
     http::{
         ALL_WEBSOCKET_PROTOCOLS, DefaultOnConnInitType, DefaultOnPingType,
@@ -40,13 +40,13 @@ impl<E, OnConnInit, OnConnInitFut, OnPing, OnPingFut> GraphQLSubscription<E, OnC
 where
     E: Executor,
     OnConnInit: Fn(serde_json::Value) -> OnConnInitFut + Clone + Send + Sync + 'static,
-    OnConnInitFut: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+    OnConnInitFut: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     OnPing: FnOnce(Option<&Data>, Option<serde_json::Value>) -> OnPingFut
         + Clone
         + Send
         + Sync
         + 'static,
-    OnPingFut: Future<Output = async_graphql::Result<Option<serde_json::Value>>> + Send + 'static,
+    OnPingFut: Future<Output = async_graphql_wasm::Result<Option<serde_json::Value>>> + Send + 'static,
 {
     /// Specify a callback function to be called when the connection is
     /// initialized.
@@ -58,7 +58,7 @@ where
     pub fn on_connection_init<F, R>(self, callback: F) -> GraphQLSubscription<E, F, OnPing>
     where
         F: Fn(serde_json::Value) -> R + Clone + Send + Sync + 'static,
-        R: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+        R: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     {
         GraphQLSubscription {
             executor: self.executor,

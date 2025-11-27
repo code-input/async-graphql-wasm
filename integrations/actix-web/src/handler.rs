@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use actix_http::StatusCode;
 use actix_web::{Handler, HttpRequest, HttpResponse, Responder};
-use async_graphql::{
+use async_graphql_wasm::{
     Executor,
     http::{create_multipart_mixed_stream, is_accept_multipart_mixed},
 };

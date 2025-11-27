@@ -1,23 +1,26 @@
 <div align="center">
 <samp>
 
-# async-graphql
+# async-graphql-wasm
 
 **a high-performance graphql server library that's fully specification compliant**
 
+This is a fork of the original async-graphql library, modified to work in
+WebAssembly (WASM) environments.
+
 </samp>
 
-[Book](https://async-graphql.github.io/async-graphql/en/index.html) • [中文文档](https://async-graphql.github.io/async-graphql/zh-CN/index.html) • [Docs](https://docs.rs/async-graphql) • [GitHub repository](https://github.com/async-graphql/async-graphql) • [Cargo package](https://crates.io/crates/async-graphql)
+[Book](https://async-graphql.github.io/async-graphql/en/index.html) • [中文文档](https://async-graphql.github.io/async-graphql/zh-CN/index.html) • [Docs](https://docs.rs/async-graphql-wasm) • [GitHub repository](https://github.com/code-input/async-graphql-wasm) • [Cargo package](https://crates.io/crates/async-graphql-wasm)
 
 ---
 
-![ci status](https://github.com/async-graphql/async-graphql/workflows/CI/badge.svg)
-[![code coverage](https://codecov.io/gh/async-graphql/async-graphql/branch/master/graph/badge.svg)](https://codecov.io/gh/async-graphql/async-graphql/)
+![ci status](https://github.com/code-input/async-graphql-wasm/workflows/CI/badge.svg)
+[![code coverage](https://codecov.io/gh/code-input/async-graphql-wasm/branch/master/graph/badge.svg)](https://codecov.io/gh/code-input/async-graphql-wasm/)
 [![Unsafe Rust forbidden](https://img.shields.io/badge/unsafe-forbidden-success.svg)](https://github.com/rust-secure-code/safety-dance/)
-[![Crates.io version](https://img.shields.io/crates/v/async-graphql.svg)](https://crates.io/crates/async-graphql)
-[![docs.rs docs](https://img.shields.io/badge/docs-latest-blue.svg)](https://docs.rs/async-graphql)
-[![downloads](https://img.shields.io/crates/d/async-graphql.svg)](https://crates.io/crates/async-graphql)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/async-graphql/async-graphql/compare)
+[![Crates.io version](https://img.shields.io/crates/v/async-graphql-wasm.svg)](https://crates.io/crates/async-graphql-wasm)
+[![docs.rs docs](https://img.shields.io/badge/docs-latest-blue.svg)](https://docs.rs/async-graphql-wasm)
+[![downloads](https://img.shields.io/crates/d/async-graphql-wasm.svg)](https://crates.io/crates/async-graphql-wasm)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/code-input/async-graphql-wasm/compare)
 
 _This crate uses `#![forbid(unsafe_code)]` to ensure everything is implemented in 100% safe Rust._
 
@@ -62,6 +65,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 ```
 
 ## Dynamic schema
+
 Requires the `dynamic-schema` feature to be enabled.
 
 ```rs
@@ -153,7 +157,7 @@ Integrations are what glue `async-graphql` with your web server, here are provid
 This crate offers the following features. Most are not activated by default, except the integrations of GraphiQL (`graphiql`) and GraphQL Playground (`playground`):
 
 | feature                        | enables                                                                                                                                                                                       |
-|:-------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`apollo_tracing`**           | Enable the [Apollo tracing extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/struct.ApolloTracing.html).                                                               |
 | **`apollo_persisted_queries`** | Enable the [Apollo persisted queries extension](https://docs.rs/async-graphql/latest/async_graphql/extensions/apollo_persisted_queries/struct.ApolloPersistedQueries.html).                   |
 | **`boxed-trait`**              | Enables [`async-trait`](https://crates.io/crates/async-trait) for all traits.                                                                                                                 |

@@ -1,6 +1,6 @@
 use std::{io, str::FromStr};
 
-use async_graphql::{BatchRequest, Executor, http::MultipartOptions};
+use async_graphql_wasm::{BatchRequest, Executor, http::MultipartOptions};
 use futures_util::TryStreamExt;
 use warp::{
     Buf, Filter, Rejection, Reply,
@@ -12,8 +12,8 @@ use crate::GraphQLBadRequest;
 
 /// GraphQL batch request filter
 ///
-/// It outputs a tuple containing the `async_graphql::Executor` and
-/// `async_graphql::BatchRequest`.
+/// It outputs a tuple containing the `async_graphql_wasm::Executor` and
+/// `async_graphql_wasm::BatchRequest`.
 pub fn graphql_batch<E>(
     executor: E,
 ) -> impl Filter<Extract = ((E, BatchRequest),), Error = Rejection> + Clone
@@ -24,7 +24,7 @@ where
 }
 
 /// Similar to graphql_batch, but you can set the options with
-/// :`async_graphql::MultipartOptions`.
+/// :`async_graphql_wasm::MultipartOptions`.
 pub fn graphql_batch_opts<E>(
     executor: E,
     opts: MultipartOptions,
@@ -35,7 +35,7 @@ where
     warp::any()
         .and(warp::get().and(warp::filters::query::raw()).and_then(
             |query_string: String| async move {
-                async_graphql::http::parse_query_string(&query_string)
+                async_graphql_wasm::http::parse_query_string(&query_string)
                     .map(Into::into)
                     .map_err(|e| warp::reject::custom(GraphQLBadRequest(e)))
             },
@@ -44,7 +44,7 @@ where
             .and(warp::header::optional::<String>("content-type"))
             .and(warp::body::stream())
             .and_then(move |content_type, body| async move {
-                async_graphql::http::receive_batch_body(
+                async_graphql_wasm::http::receive_batch_body(
                     content_type,
                     TryStreamExt::map_err(body, io::Error::other)
                         .map_ok(|mut buf| {
@@ -61,12 +61,12 @@ where
         .map(move |res| (executor.clone(), res))
 }
 
-/// Reply for `async_graphql::BatchRequest`.
+/// Reply for `async_graphql_wasm::BatchRequest`.
 #[derive(Debug)]
-pub struct GraphQLBatchResponse(pub async_graphql::BatchResponse);
+pub struct GraphQLBatchResponse(pub async_graphql_wasm::BatchResponse);
 
-impl From<async_graphql::BatchResponse> for GraphQLBatchResponse {
-    fn from(resp: async_graphql::BatchResponse) -> Self {
+impl From<async_graphql_wasm::BatchResponse> for GraphQLBatchResponse {
+    fn from(resp: async_graphql_wasm::BatchResponse) -> Self {
         GraphQLBatchResponse(resp)
     }
 }

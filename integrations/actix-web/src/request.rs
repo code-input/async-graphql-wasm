@@ -17,7 +17,7 @@ use actix_web::{
     http,
     http::{Method, StatusCode},
 };
-use async_graphql::{ParseRequestError, http::MultipartOptions};
+use async_graphql_wasm::{ParseRequestError, http::MultipartOptions};
 use futures_util::{
     StreamExt, TryStreamExt,
     future::{self, FutureExt},
@@ -25,14 +25,14 @@ use futures_util::{
 
 /// Extractor for GraphQL request.
 ///
-/// `async_graphql::http::MultipartOptions` allows to configure extraction
+/// `async_graphql_wasm::http::MultipartOptions` allows to configure extraction
 /// process.
-pub struct GraphQLRequest(pub async_graphql::Request);
+pub struct GraphQLRequest(pub async_graphql_wasm::Request);
 
 impl GraphQLRequest {
-    /// Unwraps the value to `async_graphql::Request`.
+    /// Unwraps the value to `async_graphql_wasm::Request`.
     #[must_use]
-    pub fn into_inner(self) -> async_graphql::Request {
+    pub fn into_inner(self) -> async_graphql_wasm::Request {
         self.0
     }
 }
@@ -57,14 +57,14 @@ impl FromRequest for GraphQLRequest {
 
 /// Extractor for GraphQL batch request.
 ///
-/// `async_graphql::http::MultipartOptions` allows to configure extraction
+/// `async_graphql_wasm::http::MultipartOptions` allows to configure extraction
 /// process.
-pub struct GraphQLBatchRequest(pub async_graphql::BatchRequest);
+pub struct GraphQLBatchRequest(pub async_graphql_wasm::BatchRequest);
 
 impl GraphQLBatchRequest {
-    /// Unwraps the value to `async_graphql::BatchRequest`.
+    /// Unwraps the value to `async_graphql_wasm::BatchRequest`.
     #[must_use]
-    pub fn into_inner(self) -> async_graphql::BatchRequest {
+    pub fn into_inner(self) -> async_graphql_wasm::BatchRequest {
         self.0
     }
 }
@@ -80,9 +80,9 @@ impl FromRequest for GraphQLBatchRequest {
             .unwrap_or_default();
 
         if req.method() == Method::GET {
-            let res = async_graphql::http::parse_query_string(req.query_string())
+            let res = async_graphql_wasm::http::parse_query_string(req.query_string())
                 .map_err(io::Error::other);
-            Box::pin(async move { Ok(Self(async_graphql::BatchRequest::Single(res?))) })
+            Box::pin(async move { Ok(Self(async_graphql_wasm::BatchRequest::Single(res?))) })
         } else if req.method() == Method::POST {
             let content_type = req
                 .headers()
@@ -104,7 +104,7 @@ impl FromRequest for GraphQLBatchRequest {
 
             Box::pin(async move {
                 Ok(GraphQLBatchRequest(
-                    async_graphql::http::receive_batch_body(
+                    async_graphql_wasm::http::receive_batch_body(
                         content_type,
                         rx.map_err(|e| match e {
                             PayloadError::Incomplete(Some(e)) | PayloadError::Io(e) => e,
@@ -154,16 +154,16 @@ impl FromRequest for GraphQLBatchRequest {
 ///
 /// This contains a batch response, but since regular responses are a type of
 /// batch response it works for both.
-pub struct GraphQLResponse(pub async_graphql::BatchResponse);
+pub struct GraphQLResponse(pub async_graphql_wasm::BatchResponse);
 
-impl From<async_graphql::Response> for GraphQLResponse {
-    fn from(resp: async_graphql::Response) -> Self {
+impl From<async_graphql_wasm::Response> for GraphQLResponse {
+    fn from(resp: async_graphql_wasm::Response) -> Self {
         Self(resp.into())
     }
 }
 
-impl From<async_graphql::BatchResponse> for GraphQLResponse {
-    fn from(resp: async_graphql::BatchResponse) -> Self {
+impl From<async_graphql_wasm::BatchResponse> for GraphQLResponse {
+    fn from(resp: async_graphql_wasm::BatchResponse) -> Self {
         Self(resp)
     }
 }

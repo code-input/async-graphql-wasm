@@ -3,11 +3,11 @@ name = "async-graphql-value"
 version = "7.0.17"
 authors = ["sunli <scott_s829@163.com>", "Koxiaet"]
 edition = "2024"
-description = "GraphQL value for async-graphql"
+description = "GraphQL value for async-graphql-wasm"
 license = "MIT OR Apache-2.0"
-documentation = "https://docs.rs/async-graphql/"
-homepage = "https://github.com/async-graphql/async-graphql"
-repository = "https://github.com/async-graphql/async-graphql"
+documentation = "https://docs.rs/async-graphql-wasm/"
+homepage = "https://github.com/code-input/async-graphql-wasm"
+repository = "https://github.com/code-input/async-graphql-wasm"
 keywords = ["futures", "async", "graphql"]
 categories = ["network-programming", "asynchronous"]
 

@@ -1,12 +1,12 @@
-use async_graphql::{BatchRequest, Executor, Request, http::MultipartOptions};
+use async_graphql_wasm::{BatchRequest, Executor, Request, http::MultipartOptions};
 use warp::{Filter, Rejection, Reply, reply::Response as WarpResponse};
 
 use crate::{GraphQLBadRequest, GraphQLBatchResponse, graphql_batch_opts};
 
 /// GraphQL request filter
 ///
-/// It outputs a tuple containing the `async_graphql::Schema` and
-/// `async_graphql::Request`.
+/// It outputs a tuple containing the `async_graphql_wasm::Schema` and
+/// `async_graphql_wasm::Request`.
 ///
 /// # Examples
 ///
@@ -15,7 +15,7 @@ use crate::{GraphQLBadRequest, GraphQLBatchResponse, graphql_batch_opts};
 /// ```no_run
 /// use std::convert::Infallible;
 ///
-/// use async_graphql::*;
+/// use async_graphql_wasm::*;
 /// use async_graphql_warp::*;
 /// use warp::Filter;
 ///
@@ -33,7 +33,7 @@ use crate::{GraphQLBadRequest, GraphQLBatchResponse, graphql_batch_opts};
 /// # tokio::runtime::Runtime::new().unwrap().block_on(async {
 /// let schema = Schema::new(QueryRoot, EmptyMutation, EmptySubscription);
 /// let filter = async_graphql_warp::graphql(schema).and_then(
-///     |(schema, request): (MySchema, async_graphql::Request)| async move {
+///     |(schema, request): (MySchema, async_graphql_wasm::Request)| async move {
 ///         Ok::<_, Infallible>(async_graphql_warp::GraphQLResponse::from(
 ///             schema.execute(request).await,
 ///         ))
@@ -44,7 +44,7 @@ use crate::{GraphQLBadRequest, GraphQLBatchResponse, graphql_batch_opts};
 /// ```
 pub fn graphql<E>(
     executor: E,
-) -> impl Filter<Extract = ((E, async_graphql::Request),), Error = Rejection> + Clone
+) -> impl Filter<Extract = ((E, async_graphql_wasm::Request),), Error = Rejection> + Clone
 where
     E: Executor,
 {
@@ -52,7 +52,7 @@ where
 }
 
 /// Similar to graphql, but you can set the options
-/// `async_graphql::MultipartOptions`.
+/// `async_graphql_wasm::MultipartOptions`.
 pub fn graphql_opts<E>(
     executor: E,
     opts: MultipartOptions,
@@ -70,12 +70,12 @@ where
     })
 }
 
-/// Reply for `async_graphql::Request`.
+/// Reply for `async_graphql_wasm::Request`.
 #[derive(Debug)]
-pub struct GraphQLResponse(pub async_graphql::Response);
+pub struct GraphQLResponse(pub async_graphql_wasm::Response);
 
-impl From<async_graphql::Response> for GraphQLResponse {
-    fn from(resp: async_graphql::Response) -> Self {
+impl From<async_graphql_wasm::Response> for GraphQLResponse {
+    fn from(resp: async_graphql_wasm::Response) -> Self {
         GraphQLResponse(resp)
     }
 }

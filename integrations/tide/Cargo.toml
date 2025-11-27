@@ -4,11 +4,11 @@ categories = ["network-programming", "asynchronous"]
 description = "async-graphql for tide"
 documentation = "https://docs.rs/async-graphql-tide/"
 edition = "2024"
-homepage = "https://github.com/async-graphql/async-graphql"
+homepage = "https://github.com/code-input/async-graphql-wasm"
 keywords = ["futures", "async", "graphql"]
 license = "MIT OR Apache-2.0"
 name = "async-graphql-tide"
-repository = "https://github.com/async-graphql/async-graphql"
+repository = "https://github.com/code-input/async-graphql-wasm"
 version = "7.0.17"
 
 [features]
@@ -16,7 +16,7 @@ default = ["websocket"]
 websocket = ["tide-websockets"]
 
 [dependencies]
-async-graphql = { workspace = true }
+async-graphql-wasm = { workspace = true }
 
 async-trait.workspace = true
 futures-util.workspace = true

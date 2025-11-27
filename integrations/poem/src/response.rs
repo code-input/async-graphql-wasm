@@ -3,11 +3,11 @@ use std::str::FromStr;
 use http::{HeaderName, HeaderValue};
 use poem::{IntoResponse, Response, web::Json};
 
-/// Response for `async_graphql::Request`.
-pub struct GraphQLResponse(pub async_graphql::Response);
+/// Response for `async_graphql_wasm::Request`.
+pub struct GraphQLResponse(pub async_graphql_wasm::Response);
 
-impl From<async_graphql::Response> for GraphQLResponse {
-    fn from(resp: async_graphql::Response) -> Self {
+impl From<async_graphql_wasm::Response> for GraphQLResponse {
+    fn from(resp: async_graphql_wasm::Response) -> Self {
         Self(resp)
     }
 }
@@ -18,11 +18,11 @@ impl IntoResponse for GraphQLResponse {
     }
 }
 
-/// Response for `async_graphql::BatchRequest`.
-pub struct GraphQLBatchResponse(pub async_graphql::BatchResponse);
+/// Response for `async_graphql_wasm::BatchRequest`.
+pub struct GraphQLBatchResponse(pub async_graphql_wasm::BatchResponse);
 
-impl From<async_graphql::BatchResponse> for GraphQLBatchResponse {
-    fn from(resp: async_graphql::BatchResponse) -> Self {
+impl From<async_graphql_wasm::BatchResponse> for GraphQLBatchResponse {
+    fn from(resp: async_graphql_wasm::BatchResponse) -> Self {
         Self(resp)
     }
 }

@@ -1,6 +1,6 @@
 use std::{io::Error as IoError, str::FromStr, time::Duration};
 
-use async_graphql::{
+use async_graphql_wasm::{
     Data, Executor,
     http::{
         ALL_WEBSOCKET_PROTOCOLS, DefaultOnConnInitType, DefaultOnPingType, WebSocketProtocols,
@@ -44,7 +44,7 @@ impl<'a> FromRequest<'a> for GraphQLProtocol {
 /// # Example
 ///
 /// ```
-/// use async_graphql::{EmptyMutation, Object, Schema, Subscription};
+/// use async_graphql_wasm::{EmptyMutation, Object, Schema, Subscription};
 /// use async_graphql_poem::GraphQLSubscription;
 /// use futures_util::{Stream, stream};
 /// use poem::{Route, get};
@@ -167,9 +167,9 @@ where
     Stream: futures_util::stream::Stream<Item = Result<Message, IoError>>,
     E: Executor,
     OnConnInit: FnOnce(serde_json::Value) -> OnConnInitFut + Send + 'static,
-    OnConnInitFut: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+    OnConnInitFut: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     OnPing: FnOnce(Option<&Data>, Option<serde_json::Value>) -> OnPingFut + Clone + Send + 'static,
-    OnPingFut: Future<Output = async_graphql::Result<Option<serde_json::Value>>> + Send + 'static,
+    OnPingFut: Future<Output = async_graphql_wasm::Result<Option<serde_json::Value>>> + Send + 'static,
 {
     /// Specify the initial subscription context data, usually you can get
     /// something from the incoming request to create it.
@@ -191,7 +191,7 @@ where
     ) -> GraphQLWebSocket<Sink, Stream, E, F, OnPing>
     where
         F: FnOnce(serde_json::Value) -> R + Send + 'static,
-        R: Future<Output = async_graphql::Result<Data>> + Send + 'static,
+        R: Future<Output = async_graphql_wasm::Result<Data>> + Send + 'static,
     {
         GraphQLWebSocket {
             sink: self.sink,
@@ -217,7 +217,7 @@ where
     pub fn on_ping<F, R>(self, callback: F) -> GraphQLWebSocket<Sink, Stream, E, OnConnInit, F>
     where
         F: FnOnce(Option<&Data>, Option<serde_json::Value>) -> R + Clone + Send + 'static,
-        R: Future<Output = async_graphql::Result<Option<serde_json::Value>>> + Send + 'static,
+        R: Future<Output = async_graphql_wasm::Result<Option<serde_json::Value>>> + Send + 'static,
     {
         GraphQLWebSocket {
             sink: self.sink,
@@ -261,7 +261,7 @@ where
             .map(Message::into_bytes);
 
         let stream =
-            async_graphql::http::WebSocket::new(self.executor.clone(), stream, self.protocol.0)
+            async_graphql_wasm::http::WebSocket::new(self.executor.clone(), stream, self.protocol.0)
                 .connection_data(self.data)
                 .on_connection_init(self.on_connection_init)
                 .on_ping(self.on_ping.clone())

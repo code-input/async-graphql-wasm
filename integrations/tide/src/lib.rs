@@ -11,7 +11,7 @@
 #[cfg(feature = "websocket")]
 mod subscription;
 
-use async_graphql::{Executor, ParseRequestError, http::MultipartOptions};
+use async_graphql_wasm::{Executor, ParseRequestError, http::MultipartOptions};
 #[cfg(feature = "websocket")]
 pub use subscription::GraphQLSubscription;
 use tide::{
@@ -95,7 +95,7 @@ where
 /// Convert a Tide request to a GraphQL request.
 pub async fn receive_request<State: Clone + Send + Sync + 'static>(
     request: Request<State>,
-) -> tide::Result<async_graphql::Request> {
+) -> tide::Result<async_graphql_wasm::Request> {
     receive_request_opts(request, Default::default()).await
 }
 
@@ -104,7 +104,7 @@ pub async fn receive_request<State: Clone + Send + Sync + 'static>(
 pub async fn receive_request_opts<State: Clone + Send + Sync + 'static>(
     request: Request<State>,
     opts: MultipartOptions,
-) -> tide::Result<async_graphql::Request> {
+) -> tide::Result<async_graphql_wasm::Request> {
     receive_batch_request_opts(request, opts)
         .await?
         .into_single()
@@ -114,7 +114,7 @@ pub async fn receive_request_opts<State: Clone + Send + Sync + 'static>(
 /// Convert a Tide request to a GraphQL batch request.
 pub async fn receive_batch_request<State: Clone + Send + Sync + 'static>(
     request: Request<State>,
-) -> tide::Result<async_graphql::BatchRequest> {
+) -> tide::Result<async_graphql_wasm::BatchRequest> {
     receive_batch_request_opts(request, Default::default()).await
 }
 
@@ -123,9 +123,9 @@ pub async fn receive_batch_request<State: Clone + Send + Sync + 'static>(
 pub async fn receive_batch_request_opts<State: Clone + Send + Sync + 'static>(
     mut request: Request<State>,
     opts: MultipartOptions,
-) -> tide::Result<async_graphql::BatchRequest> {
+) -> tide::Result<async_graphql_wasm::BatchRequest> {
     if request.method() == Method::Get {
-        async_graphql::http::parse_query_string(request.url().query().unwrap_or_default())
+        async_graphql_wasm::http::parse_query_string(request.url().query().unwrap_or_default())
             .map(Into::into)
             .map_err(|err| tide::Error::new(StatusCode::BadRequest, err))
     } else if request.method() == Method::Post {
@@ -135,7 +135,7 @@ pub async fn receive_batch_request_opts<State: Clone + Send + Sync + 'static>(
             .and_then(|values| values.get(0))
             .map(HeaderValue::as_str);
 
-        async_graphql::http::receive_batch_body(content_type, body, opts)
+        async_graphql_wasm::http::receive_batch_body(content_type, body, opts)
             .await
             .map_err(|e| {
                 tide::Error::new(
@@ -155,7 +155,7 @@ pub async fn receive_batch_request_opts<State: Clone + Send + Sync + 'static>(
 }
 
 /// Convert a GraphQL response to a Tide response.
-pub fn respond(resp: impl Into<async_graphql::BatchResponse>) -> tide::Result {
+pub fn respond(resp: impl Into<async_graphql_wasm::BatchResponse>) -> tide::Result {
     let resp = resp.into();
 
     let mut response = Response::new(StatusCode::Ok);

@@ -1,4 +1,4 @@
-use async_graphql::http::MultipartOptions;
+use async_graphql_wasm::http::MultipartOptions;
 use poem::{
     FromRequest, Request, RequestBody, Result,
     error::BadRequest,
@@ -15,7 +15,7 @@ use tokio_util::compat::TokioAsyncReadCompatExt;
 /// # Example
 ///
 /// ```
-/// use async_graphql::{EmptyMutation, EmptySubscription, Object, Schema};
+/// use async_graphql_wasm::{EmptyMutation, EmptySubscription, Object, Schema};
 /// use async_graphql_poem::GraphQLRequest;
 /// use poem::{
 ///     EndpointExt, Route, handler,
@@ -36,14 +36,14 @@ use tokio_util::compat::TokioAsyncReadCompatExt;
 /// type MySchema = Schema<Query, EmptyMutation, EmptySubscription>;
 ///
 /// #[handler]
-/// async fn index(req: GraphQLRequest, schema: Data<&MySchema>) -> Json<async_graphql::Response> {
+/// async fn index(req: GraphQLRequest, schema: Data<&MySchema>) -> Json<async_graphql_wasm::Response> {
 ///     Json(schema.execute(req.0).await)
 /// }
 ///
 /// let schema = Schema::new(Query, EmptyMutation, EmptySubscription);
 /// let app = Route::new().at("/", post(index.with(AddData::new(schema))));
 /// ```
-pub struct GraphQLRequest(pub async_graphql::Request);
+pub struct GraphQLRequest(pub async_graphql_wasm::Request);
 
 impl<'a> FromRequest<'a> for GraphQLRequest {
     async fn from_request(req: &'a Request, body: &mut RequestBody) -> Result<Self> {
@@ -58,15 +58,15 @@ impl<'a> FromRequest<'a> for GraphQLRequest {
 }
 
 /// An extractor for GraphQL batch request.
-pub struct GraphQLBatchRequest(pub async_graphql::BatchRequest);
+pub struct GraphQLBatchRequest(pub async_graphql_wasm::BatchRequest);
 
 impl<'a> FromRequest<'a> for GraphQLBatchRequest {
     async fn from_request(req: &'a Request, body: &mut RequestBody) -> Result<Self> {
         if req.method() == Method::GET {
             let req =
-                async_graphql::http::parse_query_string(req.uri().query().unwrap_or_default())
+                async_graphql_wasm::http::parse_query_string(req.uri().query().unwrap_or_default())
                     .map_err(BadRequest)?;
-            Ok(Self(async_graphql::BatchRequest::Single(req)))
+            Ok(Self(async_graphql_wasm::BatchRequest::Single(req)))
         } else {
             let content_type = req
                 .headers()
@@ -74,7 +74,7 @@ impl<'a> FromRequest<'a> for GraphQLBatchRequest {
                 .and_then(|value| value.to_str().ok())
                 .map(ToString::to_string);
             Ok(Self(
-                async_graphql::http::receive_batch_body(
+                async_graphql_wasm::http::receive_batch_body(
                     content_type,
                     body.take()?.into_async_read().compat(),
                     MultipartOptions::default(),

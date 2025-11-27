@@ -2,21 +2,21 @@
 //!
 //! <div align="center">
 //! <!-- CI -->
-//! <img src="https://github.com/async-graphql/async-graphql/workflows/CI/badge.svg" />
+//! <img src="https://github.com/code-input/async-graphql-wasm/workflows/CI/badge.svg" />
 //! <!-- codecov -->
-//! <img src="https://codecov.io/gh/async-graphql/async-graphql/branch/master/graph/badge.svg" />
+//! <img src="https://codecov.io/gh/code-input/async-graphql-wasm/branch/master/graph/badge.svg" />
 //! <!-- Crates version -->
-//! <a href="https://crates.io/crates/async-graphql">
-//! <img src="https://img.shields.io/crates/v/async-graphql.svg?style=flat-square"
+//! <a href="https://crates.io/crates/async-graphql-wasm">
+//! <img src="https://img.shields.io/crates/v/async-graphql-wasm.svg?style=flat-square"
 //! alt="Crates.io version" />
 //! </a>
 //! <!-- Downloads -->
-//! <a href="https://crates.io/crates/async-graphql">
-//! <img src="https://img.shields.io/crates/d/async-graphql.svg?style=flat-square"
+//! <a href="https://crates.io/crates/async-graphql-wasm">
+//! <img src="https://img.shields.io/crates/d/async-graphql-wasm.svg?style=flat-square"
 //! alt="Download" />
 //! </a>
 //! <!-- docs.rs docs -->
-//! <a href="https://docs.rs/async-graphql">
+//! <a href="https://docs.rs/async-graphql-wasm">
 //! <img src="https://img.shields.io/badge/docs-latest-blue.svg?style=flat-square"
 //! alt="docs.rs docs" />
 //! </a>
@@ -30,9 +30,9 @@
 //!
 //! * [Book](https://async-graphql.github.io/async-graphql/en/index.html)
 //! * [中文文档](https://async-graphql.github.io/async-graphql/zh-CN/index.html)
-//! * [Docs](https://docs.rs/async-graphql)
-//! * [GitHub repository](https://github.com/async-graphql/async-graphql)
-//! * [Cargo package](https://crates.io/crates/async-graphql)
+//! * [Docs](https://docs.rs/async-graphql-wasm)
+//! * [GitHub repository](https://github.com/code-input/async-graphql-wasm)
+//! * [Cargo package](https://crates.io/crates/async-graphql-wasm)
 //! * Minimum supported Rust version: 1.56.1 or later
 //!
 //! ## Features
@@ -291,3 +291,4 @@ pub use async_graphql_derive::Subscription;
 pub use async_graphql_derive::TypeDirective;
 #[doc = include_str!("docs/union.md")]
 pub use async_graphql_derive::Union;
+
